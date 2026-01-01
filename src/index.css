@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Nexora Brand Colors - Deep Forest Green with Lime Accents */
+    --background: 150 38% 8%;
+    --foreground: 60 30% 96%;
+
+    --card: 150 35% 10%;
+    --card-foreground: 60 30% 96%;
+
+    --popover: 150 35% 10%;
+    --popover-foreground: 60 30% 96%;
+
+    --primary: 72 95% 56%;
+    --primary-foreground: 150 38% 8%;
+
+    --secondary: 150 30% 15%;
+    --secondary-foreground: 60 30% 96%;
+
+    --muted: 150 25% 18%;
+    --muted-foreground: 150 15% 55%;
+
+    --accent: 72 95% 56%;
+    --accent-foreground: 150 38% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 60 30% 96%;
+
+    --border: 150 20% 20%;
+    --input: 150 20% 20%;
+    --ring: 72 95% 56%;
+
+    --radius: 0.75rem;
+
+    /* Custom Nexora tokens */
+    --lime: 72 95% 56%;
+    --lime-glow: 72 100% 65%;
+    --forest: 150 38% 8%;
+    --forest-light: 150 30% 12%;
+    --forest-lighter: 150 25% 18%;
+    --cream: 60 30% 96%;
+    --cream-muted: 60 20% 75%;
+
+    /* Typography */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(150 38% 8%) 0%, hsl(150 35% 12%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(150 30% 12%) 0%, hsl(150 35% 10%) 100%);
+    --gradient-lime: linear-gradient(135deg, hsl(72 95% 56%) 0%, hsl(80 100% 45%) 100%);
+    
+    /* Shadows */
+    --shadow-glow: 0 0 60px hsl(72 95% 56% / 0.15);
+    --shadow-card: 0 25px 50px -12px hsl(150 38% 4% / 0.5);
+    --shadow-soft: 0 4px 20px hsl(150 38% 4% / 0.3);
+  }
+
+  .dark {
+    --background: 150 38% 8%;
+    --foreground: 60 30% 96%;
+    --card: 150 35% 10%;
+    --card-foreground: 60 30% 96%;
+    --popover: 150 35% 10%;
+    --popover-foreground: 60 30% 96%;
+    --primary: 72 95% 56%;
+    --primary-foreground: 150 38% 8%;
+    --secondary: 150 30% 15%;
+    --secondary-foreground: 60 30% 96%;
+    --muted: 150 25% 18%;
+    --muted-foreground: 150 15% 55%;
+    --accent: 72 95% 56%;
+    --accent-foreground: 150 38% 8%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 60 30% 96%;
+    --border: 150 20% 20%;
+    --input: 150 20% 20%;
+    --ring: 72 95% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .text-gradient-lime {
+    background: linear-gradient(135deg, hsl(var(--lime)) 0%, hsl(80 100% 50%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .bg-gradient-lime {
+    background: var(--gradient-lime);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .glow-line {
+    position: relative;
+  }
+
+  .glow-line::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: var(--gradient-lime);
+    border-radius: 2px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--forest));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--forest-lighter));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--lime) / 0.5);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(72 95% 56% / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(72 95% 56% / 0.5);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
