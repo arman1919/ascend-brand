@@ -61,7 +61,7 @@ const ServicesSection = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="services" className="py-20 md:py-32 relative" ref={ref}>
+    <section id="services" className="py-20 md:py-32 relative overflow-hidden" ref={ref}>
       {/* Background decorations */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl" />
 
@@ -93,11 +93,10 @@ const ServicesSection = () => {
           {services.map((service, index) => (
             <motion.div
               key={service.title}
-              className={`group relative p-6 md:p-8 rounded-2xl border transition-all duration-300 cursor-pointer ${
-                service.featured
+              className={`group relative p-6 md:p-8 rounded-2xl border transition-all duration-300 cursor-pointer ${service.featured
                   ? "bg-gradient-lime border-transparent"
                   : "bg-card border-border hover:border-primary/50"
-              }`}
+                }`}
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -105,44 +104,39 @@ const ServicesSection = () => {
             >
               {/* Icon */}
               <div
-                className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 ${
-                  service.featured
+                className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 ${service.featured
                     ? "bg-primary-foreground/20"
                     : "bg-primary/10"
-                }`}
+                  }`}
               >
                 <service.icon
-                  className={`w-7 h-7 ${
-                    service.featured ? "text-primary-foreground" : "text-primary"
-                  }`}
+                  className={`w-7 h-7 ${service.featured ? "text-primary-foreground" : "text-primary"
+                    }`}
                 />
               </div>
 
               {/* Content */}
               <h3
-                className={`font-display text-xl font-bold mb-3 ${
-                  service.featured ? "text-primary-foreground" : "text-foreground"
-                }`}
+                className={`font-display text-xl font-bold mb-3 ${service.featured ? "text-primary-foreground" : "text-foreground"
+                  }`}
               >
                 {service.title}
               </h3>
               <p
-                className={`text-sm leading-relaxed mb-6 ${
-                  service.featured
+                className={`text-sm leading-relaxed mb-6 ${service.featured
                     ? "text-primary-foreground/80"
                     : "text-muted-foreground"
-                }`}
+                  }`}
               >
                 {service.description}
               </p>
 
               {/* Arrow Link */}
               <div
-                className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
-                  service.featured
+                className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${service.featured
                     ? "bg-primary-foreground text-primary"
                     : "bg-secondary text-foreground group-hover:bg-primary group-hover:text-primary-foreground"
-                }`}
+                  }`}
               >
                 <ArrowUpRight className="w-5 h-5" />
               </div>
